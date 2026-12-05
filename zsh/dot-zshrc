@@ -25,6 +25,9 @@ unset asdf_shims
 [ -d /usr/local/sbin ] && path+=(/usr/local/sbin)
 [ -d "$HOME/.cargo/bin" ] && path+=("$HOME/.cargo/bin")
 
+# Neovim
+[ -d "/opt/nvim-linux-x86_64/bin" ] && path+=("/opt/nvim-linux-x86_64/bin")
+
 # Keep whatever PATH is already set.
 path+=($orig_path)
 export PATH
@@ -64,7 +67,7 @@ setopt HIST_IGNORE_DUPS HIST_REDUCE_BLANKS INC_APPEND_HISTORY SHARE_HISTORY
 [ -f "$HOME/.config/cyberpolitik.net/aliases" ] && source "$HOME/.config/cyberpolitik.net/aliases"
 
 # Some build tools still expect x86_64 on non-ARM macOS.
-[[ $(uname -m) == arm64 ]] || export ARCHFLAGS="-arch x86_64"
+[[ $(uname -s) == Darwin && $(uname -m) != arm64 ]] && export ARCHFLAGS="-arch x86_64"
 
 # Global beads configuration
 export BEADS_DIR="$HOME/.local/share/dev-orchestrator/beads"
