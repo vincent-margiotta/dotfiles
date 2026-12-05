@@ -10,18 +10,20 @@ typeset -U path
 orig_path=($path)
 path=()
 
-# ASDF version manager.
-[ -d "$HOME/.asdf/bin" ] && path+=("$HOME/.asdf/bin")
-[ -d "$HOME/.asdf/shims" ] && path+=("$HOME/.asdf/shims")
+# ASDF shims come first so asdf-managed versions win over Homebrew's.
+# The asdf binary itself is installed by Homebrew.
+asdf_shims="${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
+[ -d "$asdf_shims" ] && path+=("$asdf_shims")
+unset asdf_shims
 
-# Local
+# User-installed tools (claude, herd-* scripts).
 [ -d "$HOME/.local/bin" ] && path+=("$HOME/.local/bin")
 
 # Prefer Homebrew, OpenJDK, and common sbin locations when present.
 [ -d /opt/homebrew/bin ] && path+=(/opt/homebrew/bin)
 [ -d /usr/local/opt/openjdk/bin ] && path+=(/usr/local/opt/openjdk/bin)
 [ -d /usr/local/sbin ] && path+=(/usr/local/sbin)
-[ -d $HOME/.cargo/bin ] && path+=($HOME/.cargo/bin)
+[ -d "$HOME/.cargo/bin" ] && path+=("$HOME/.cargo/bin")
 
 # Keep whatever PATH is already set.
 path+=($orig_path)
