@@ -37,3 +37,5 @@
     experts = shortlog --summary --numbered --all --no-merges
 [init]
 	defaultBranch = main
+[beads]
+	role = maintainer
