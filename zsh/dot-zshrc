@@ -2,9 +2,6 @@
 
 # Core environment defaults.
 export ZSH=$HOME/.oh-my-zsh
-# PATH, BEADS_DIR and the other shared environment live in ~/.zprofile,
-# which login shells read on their own; load it for the rest.
-[[ -o login ]] || source "$HOME/.zprofile"
 
 # Oh My Zsh theme and plugins.
 ZSH_THEME=personal

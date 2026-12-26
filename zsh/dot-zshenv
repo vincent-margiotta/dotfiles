@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+
+# Read by every zsh, also the one that runs `ssh host command`, which reads
+# no other file. PATH, BEADS_DIR and the other shared environment live in
+# ~/.zprofile, which login shells read on their own (on macOS after
+# /etc/zprofile's path_helper); load it for the rest.
+[[ -o login ]] || source "$HOME/.zprofile"
